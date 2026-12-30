@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="day" data-city="madinah">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madinah Map</title>
+<meta name="description" content="Interactive 3D map of the Prophet’s Mosque in Madinah: moving umbrellas and domes, gates, the Rawdah and walking directions.">
+<meta name="theme-color" content="#00523b">
+<link rel="icon" href="./icon-madinah.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-madinah-180.png">
+<link rel="manifest" href="./madinah.webmanifest">
+<meta property="og:title" content="Madinah Map">
+<meta property="og:description" content="3D map of the Prophet’s Mosque: moving umbrellas and domes, gates, the Rawdah and walking directions. Works offline.">
+<meta name="format-detection" content="telephone=no">
+  <script type="module" crossorigin src="./assets/main-Dv75BNJX.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-RkD2nBxU.css">
+  <link rel="preload" href="./assets/readex-pro-arabic-wght-normal-LoHbcz4b.woff2" as="font" crossorigin="">
+  <link rel="preload" href="./assets/readex-pro-latin-wght-normal-_T8xJVRT.woff2" as="font" crossorigin="">
+  <link rel="preload" href="./madinah/places.json?v=3a9303356a" as="fetch" crossorigin="">
+  <link rel="preload" href="./madinah/guide.json?v=3a9303356a" as="fetch" crossorigin="">
+  <link rel="preload" href="./madinah/ground.json?v=3a9303356a" as="fetch" crossorigin="" fetchpriority="low">
+  <link rel="preload" href="./madinah/lines.json?v=3a9303356a" as="fetch" crossorigin="" fetchpriority="low">
+  <link rel="preload" href="./madinah/floors.json?v=3a9303356a" as="fetch" crossorigin="" fetchpriority="low">
+  <link rel="preload" href="./madinah/solids.json?v=3a9303356a" as="fetch" crossorigin="" fetchpriority="low">
+  <link rel="preload" href="./madinah/parts.json?v=3a9303356a" as="fetch" crossorigin="">
+  <link rel="preload" href="./madinah/moving.json?v=3a9303356a" as="fetch" crossorigin="">
+  <link rel="preload" href="./assets/maplibre-gl-worker-BPA7b1nu.js" as="fetch" crossorigin="" fetchpriority="low">
+</head>
+<body>
+<div id="map" role="application" aria-label="3D map of the Prophet’s Mosque"></div>
+<aside id="panel" aria-label="Map tools">
+  <button id="grip" aria-label="Resize panel"><span></span></button>
+  <header><h1>Madinah Map</h1><p>The Prophet’s Mosque, Al-Masjid an-Nabawi</p></header>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="places" aria-selected="true"><i></i>Places</button>
+    <button role="tab" data-tab="parts" aria-selected="false"><i></i>Parts</button>
+    <button role="tab" data-tab="route" aria-selected="false"><i></i>Directions</button>
+    <button role="tab" data-tab="umrah" aria-selected="false"><i></i>Visit</button>
+  </nav>
+  <div id="body" tabindex="-1"></div>
+</aside>
+<div id="tools" role="group" aria-label="Map controls">
+  <button id="locate" aria-label="Show my location" title="My location"></button>
+  <button id="umb" aria-label="Open or close the umbrellas" title="Umbrellas" aria-pressed="true"></button>
+  <button id="dome" aria-label="Open or close the sliding domes" title="Sliding domes" aria-pressed="false"></button>
+  <button id="tilt" aria-label="Switch between 3D and flat map" title="3D or flat"></button>
+  <button id="north" aria-label="Turn the map so north is up" title="North up"></button>
+  <button id="theme" aria-label="Switch between day and night" title="Day or night"></button>
+  <button id="lang" aria-label="Switch map labels to Arabic" title="Label language" lang="ar">ع</button>
+</div>
+<div id="floors" role="group" aria-label="Look inside by floor">
+  <button id="floor-btn" aria-expanded="false" aria-label="Choose a floor"><i id="floor-ic"></i><span id="floor-now">Look inside</span></button>
+  <button data-f="0">Ground</button><button data-f="-1">Car park</button><button data-f="" aria-pressed="true">Outside</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="show"><p id="show-ask" lang="ar" dir="rtl"></p><p id="show-en"></p><button class="main" autofocus>Close</button></dialog>
+<div id="loading"><span></span>Loading the map</div>
+<noscript>This map needs JavaScript.</noscript>
+</body>
+</html>
